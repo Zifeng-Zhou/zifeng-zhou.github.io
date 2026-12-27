@@ -7,10 +7,12 @@
   --accent: #23395d;
   --accent-2: #edf2f8;
   --max: 1120px;
+  --anchor-offset: 5.5rem;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+main[id], section[id], article[id] { scroll-margin-top: var(--anchor-offset); }
 body {
   margin: 0;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -19,6 +21,17 @@ body {
   line-height: 1.65;
 }
 a { color: inherit; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.skip-link {
+  position: fixed; top: 8px; left: 20px; z-index: 100;
+  padding: 10px 16px; border: 2px solid var(--accent); border-radius: 9px;
+  background: var(--bg); color: var(--accent); font-weight: 650;
+  transform: translateY(calc(-100% - 20px));
+}
+.skip-link:focus { transform: translateY(0); }
 .container { width: min(calc(100% - 40px), var(--max)); margin: 0 auto; }
 .narrow { max-width: 820px; }
 .site-header {
@@ -29,9 +42,9 @@ a { color: inherit; }
 }
 .nav-wrap { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { font-weight: 750; text-decoration: none; letter-spacing: -.02em; }
-.nav { display: flex; flex-wrap: wrap; gap: 18px; }
-.nav a { color: var(--muted); text-decoration: none; font-size: .94rem; }
-.nav a:hover { color: var(--text); }
+.nav { display: flex; flex-wrap: wrap; gap: 18px; min-width: 0; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; font-size: .94rem; }
+.nav a:hover, .nav a:focus-visible { color: var(--text); text-decoration: underline; text-underline-offset: .25em; }
 .hero { padding: 88px 0 72px; border-bottom: 1px solid var(--line); }
 .hero-grid { display: grid; grid-template-columns: 1.5fr .8fr; gap: 52px; align-items: center; }
 .eyebrow, .section-kicker { color: var(--accent); font-weight: 700; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
@@ -57,9 +70,14 @@ h3 { font-size: 1.06rem; line-height: 1.35; margin: 0 0 7px; }
 .featured-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 30px; }
 .featured-top { display: flex; gap: 20px; align-items: flex-start; justify-content: space-between; }
 .status { white-space: nowrap; font-size: .82rem; background: var(--accent-2); color: var(--accent); border-radius: 999px; padding: 7px 10px; }
-.research-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 26px 0 18px; }
+.research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 26px 0 18px; }
 .research-grid article { padding: 18px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); }
 .research-grid p { margin-bottom: 0; color: var(--muted); font-size: .95rem; }
+.research-grid .card { min-width: 0; padding: 24px; border-radius: 16px; background: var(--bg); }
+.research-grid .research-role { margin: 0 0 4px; color: var(--text); font-weight: 650; }
+.research-grid .research-date { margin: 0 0 14px; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.research-grid .research-focus { margin-top: 14px; color: var(--text); font-weight: 600; }
+.research-grid .status { display: inline-block; max-width: 100%; margin: 16px 0 0; color: var(--accent); font-size: .82rem; white-space: normal; }
 .note { margin: 0; padding-top: 18px; border-top: 1px solid var(--line); }
 .timeline { margin-top: 30px; }
 .timeline-item { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 25px 0; border-top: 1px solid var(--line); }
@@ -87,10 +105,19 @@ h3 { font-size: 1.06rem; line-height: 1.35; margin: 0 0 7px; }
   .timeline-item { grid-template-columns: 1fr; gap: 7px; }
 }
 @media (max-width: 640px) {
-  .nav { display: none; }
+  :root { --anchor-offset: 7.5rem; }
+  .nav-wrap { flex-direction: column; align-items: stretch; gap: 2px; padding-top: 8px; padding-bottom: 8px; }
+  .brand { align-self: flex-start; display: inline-flex; align-items: center; min-height: 32px; }
+  .nav { width: 100%; gap: 0 16px; }
   .hero { padding: 64px 0 52px; }
   .section { padding: 58px 0; }
   .footer-inner { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 420px) {
+  :root { --anchor-offset: 10rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 
