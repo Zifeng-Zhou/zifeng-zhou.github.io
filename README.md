@@ -7,7 +7,7 @@ Static academic and professional website for [zifeng-zhou.github.io](https://zif
 - `index.html` — profile, education, five research roles, two internships, medical application project, and teaching experience
 - `styles.css` — responsive layout, navigation, and accessibility styles
 - `script.js` — optional lightweight enhancements
-- `assets/Zifeng_Zhou_Resume_AIML.pdf` — current AI/ML resume, used by both resume links
+- `assets/Zifeng_Zhou_AIML_Resume.pdf` — current AI/ML resume, used by both resume links
 - `assets/profile_photo.jpg` — profile photograph
 
 ## Local preview
@@ -32,7 +32,7 @@ The site is intended to deploy from `main` at the repository root. Keep the exis
 - Medical application role: Co-Developer, June–August 2025. Teaching assistant role: August–December 2025.
 - Describe ongoing research at the level of the project direction and completed work. Exclude unpublished experimental strategies, thresholds, dataset details, and preliminary findings.
 - Do not add manuscript submission or acceptance claims without confirmation.
-- Replace `assets/Zifeng_Zhou_Resume_AIML.pdf` when the resume changes so existing links continue to work.
+- Replace `assets/Zifeng_Zhou_AIML_Resume.pdf` when the resume changes so existing links continue to work.
 - Keep the resume asset byte-for-byte identical to the owner's supplied PDF. Its contact information is included as provided; the HTML page itself displays email rather than a phone number.
 
 ## Checks before deployment
