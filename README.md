@@ -1,47 +1,40 @@
 # Zifeng Zhou — Personal Website
 
-A lightweight static academic / professional website designed for GitHub Pages.
+Static academic and professional website for [zifeng-zhou.github.io](https://zifeng-zhou.github.io).
 
 ## Files
 
-- `index.html` — all page content
-- `styles.css` — responsive styling
-- `script.js` — optional JavaScript
-- `assets/Zifeng_Zhou_Resume.pdf` — CV
+- `index.html` — profile, education, five research roles, two internships, medical application project, and teaching experience
+- `styles.css` — responsive layout, navigation, and accessibility styles
+- `script.js` — optional lightweight enhancements
+- `assets/Zifeng_Zhou_Resume_AIML.pdf` — current AI/ML resume, used by both resume links
+- `assets/profile_photo.jpg` — profile photograph
 
-## Deploy with GitHub Pages
+## Local preview
 
-1. Create a new GitHub repository named:
-   `YOUR_GITHUB_USERNAME.github.io`
+No build step or package installation is required. From the repository root:
 
-2. Upload all files from this folder to the repository root.
+```bash
+python -m http.server 8000
+```
 
-3. In GitHub, open:
-   **Settings → Pages**
+Open `http://localhost:8000` and check both desktop and mobile layouts.
 
-4. Under **Build and deployment**:
-   - Source: **Deploy from a branch**
-   - Branch: **main**
-   - Folder: **/(root)**
+## GitHub Pages
 
-5. Save. GitHub will publish the site at:
-   `https://YOUR_GITHUB_USERNAME.github.io`
+The site is intended to deploy from `main` at the repository root. Keep the existing GitHub Pages configuration when updating content.
 
-## Before publishing
+## Content maintenance
 
-Open `index.html` and optionally add your real:
-- GitHub profile
-- LinkedIn profile
-- Google Scholar profile (only if you actually have one)
-- Personal headshot
+- Keep research role titles and dates consistent with the current resume.
+- Rice MCS expected graduation: December 2027.
+- Rice genomic foundation model RA: November 2026–present; LLM Agents and Agentic AI for Hardware Security RAs: September 2026–present.
+- Medical application role: Co-Developer, June–August 2025. Teaching assistant role: August–December 2025.
+- Describe ongoing research at the level of the project direction and completed work. Exclude unpublished experimental strategies, thresholds, dataset details, and preliminary findings.
+- Do not add manuscript submission or acceptance claims without confirmation.
+- Replace `assets/Zifeng_Zhou_Resume_AIML.pdf` when the resume changes so existing links continue to work.
+- Keep the resume asset byte-for-byte identical to the owner's supplied PDF. Its contact information is included as provided; the HTML page itself displays email rather than a phone number.
 
-Search for the footer comment:
-`Add GitHub / LinkedIn / Google Scholar links here when available.`
+## Checks before deployment
 
-## Notes
-
-The site intentionally avoids unsupported claims. The research manuscript is described as
-"Manuscript in preparation for ICLR 2027," matching the supplied resume rather than implying
-submission or acceptance.
-
-Your phone number is intentionally not displayed on the public website.
+Verify the nine research, professional, project, and teaching roles; all date ranges; navigation anchors; the profile image; and both resume links. Check for horizontal overflow at mobile widths.
